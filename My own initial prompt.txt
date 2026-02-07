@@ -1,0 +1,55 @@
+I would like to deploy a “drag‑and‑drop” AI Agent named **IAM Out‑of‑Process Verification**, intended to support Identity and Access Management (IAM) operational activities.
+
+### 1. Input File Specification
+The agent will process one Excel file containing two sheets:
+- **Sheet 1:** “Previous list of User IDs”
+- **Sheet 2:** “Fresh list of User IDs”
+
+Each sheet contains the following **three case‑insensitive columns**:
+1. *Server*
+2. *User ID*
+3. *User ID owner*
+
+### 2. Required Comparison Logic
+The agent must compare both sheets based on all three columns (“Server”, “User ID”, “User ID owner”) and generate two output datasets (“deltas”):
+
+#### **Delta 1 – New User IDs Detected**
+List all records that:
+- appear in **“Fresh list of User IDs”**,
+- but do **not** appear in **“Previous list of User IDs”**.
+
+#### **Delta 2 – User IDs Deleted**
+List all records that:
+- appear in **“Previous list of User IDs”**,
+- but are **not present** in **“Fresh list of User IDs”**.
+
+### 3. PDF Output Requirements
+For both deltas, the agent must:
+- generate a **PDF file** containing the full delta data,
+- include the **generation date** visibly on the document,
+- ensure the PDF cannot be edited (for audit and evidence purposes).
+
+**Important Pre‑Step:**
+Before generating the PDF files, the agent must always **request my confirmation** that the delta Excel outputs are correct. Only after my approval should the PDF versions be created.
+PDF filenames must match the corresponding delta names.
+
+### 4. Email Template Preparation (Notepad Files)
+The agent must generate two text templates (Notepad format):
+
+#### **Template 1 – Delta of New User IDs Detected**
+File name: *Delta of New User IDs detected*
+Template content:
+- Greeting: “Hello xxx,”
+  - *xxx* = list of all unique **User ID owner** values from the delta (comma‑separated)
+- Message body describing newly detected User IDs and listing the **Server** values (comma‑separated)
+- Include a **table** copied from the delta, formatted as a table inside the Notepad text.
+
+#### **Template 2 – Delta of User IDs Deleted**
+File name: *Delta of User IDs deleted*
+Template content:
+- Greeting: “Hello xxx,”
+  - *xxx* = list of all unique **User ID owner** values from the delta
+- Message informing the owner that their User ID has been removed from the listed servers
+- Insert the corresponding **table** from the delta.
+
+After generating both templates, the task is complete.
